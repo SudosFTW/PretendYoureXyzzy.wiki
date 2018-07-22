@@ -1,3 +1,11 @@
+**Before you ask, YES, this will also run on Raspbian Stretch as well.**
+However, I would not install it on anything less than a Pi 2B, since the Pi B 512 and the Pi Zero/Zero W are single-core. it WILL work on these however, if you have one to do it with and nothing else. it will be slow to start and will run normally after about a 10 minute wait period, in my testing.
+
+**Note that you may end up in maven dependency hell; you are on your own for how to solve this, but the maven central repository has all the files required, just need to download both the POM and JAR files as needed. if the POM exists but not a JAR, also download the biggest file aside from the POM in the directory given for the "show all" link on the repo page. **
+
+The build recipe and prereq files for maven do require maven2, so it has been substituted here instead, however, one might be able to get away with doing "sudo apt install maven" in place of "maven2" below if that helps the issue any.
+
+So, here we go, let's get on with it!
 
 #### Installing prerequisites
 
