@@ -63,24 +63,24 @@ Now we need to fix the dependency for postgresql later so it uses an up-to-date 
 $ nano pom.xml
 </pre>
 
-Find this area of the file:
+Find this area of the file (ctrl-W, type "postgresql" without quotes, press enter):
 
 <pre>
- \ <dependency>`
->       `<groupId>postgresql</groupId>`
->       `<artifactId>postgresql</artifactId>`
->       `<version>8.4-702.jdbc3</version>`
->   `</dependency>`
+    <dependency>
+      <groupId>postgresql</groupId>
+     <artifactId>postgresql</artifactId>
+      <version>8.4-702.jdbc3</version>
+   </dependency>
 </pre>
 
 and change it to
 
 <pre>
-`    <dependency>`
-      `<groupId>org.postgresql</groupId>`
-      `<artifactId>postgresql</artifactId>`
-      `<version>42.2.4</version>`
-    `</dependency>`
+    <dependency>
+      <groupId>org.postgresql</groupId>
+      <artifactId>postgresql</artifactId>
+      <version>42.2.4</version>
+    </dependency>
 </pre>
 
 Ctrl-O , press enter to save, and then Ctrl-X to exit.
@@ -106,8 +106,9 @@ $ sudo nano /etc/tomcat8/tomcat-users.xml
 
 there, you might see tomcat-users tag. You need to add the following line inside of that tag, obviously replacing username and password with something you are comfortable with.
 
-
-```<user username="admin" password="password" roles="manager-gui,admin-gui"/>```
+<pre>
+<user username="admin" password="password" roles="manager-gui,admin-gui"/>
+</pre>
 
 Ctrl-O , press enter to save, and then Ctrl-X to exit.
 
