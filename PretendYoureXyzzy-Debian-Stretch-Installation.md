@@ -55,6 +55,35 @@ then you need to set your password on line 72:
 hibernate.username=pyx
 hibernate.password=PASSWORDHERE
 </pre>
+Ctrl-O , press enter to save, and then Ctrl-X to exit.
+
+Now we need to fix the dependency for postgresql later so it uses an up-to-date pom/jar.
+
+<pre>
+$ nano pom.xml
+</pre>
+
+Find this area of the file:
+
+<pre>
+ <dependency>
+      <groupId>postgresql</groupId>
+      <artifactId>postgresql</artifactId>
+      <version>8.4-702.jdbc3</version>
+  </dependency>
+</pre>
+
+and change it to
+
+<pre>
+    <dependency>
+      <groupId>org.postgresql</groupId>
+      <artifactId>postgresql</artifactId>
+      <version>42.2.4</version>
+    </dependency>
+</pre>
+
+Ctrl-O , press enter to save, and then Ctrl-X to exit.
 
 #### Setting up the Tomcat8 Server, also a prerequisite! Huzzah!
 This software was written with Tomcat7 in mind. This does not exist on Debian Stretch. Tomcat8 is the next best thing, and Xyzzy works fine running atop this, in my testing... So we'll use that instead.
@@ -79,6 +108,8 @@ there, you might see tomcat-users tag. You need to add the following line inside
 
 
 ```<user username="admin" password="password" roles="manager-gui,admin-gui"/>```
+
+Ctrl-O , press enter to save, and then Ctrl-X to exit.
 
 #### Setting up the PostgreSQL
 
