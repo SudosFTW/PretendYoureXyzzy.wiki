@@ -66,7 +66,7 @@ $ nano pom.xml
 Find this area of the file:
 
 <pre>
-> ` <dependency>`
+ \ <dependency>`
 >       `<groupId>postgresql</groupId>`
 >       `<artifactId>postgresql</artifactId>`
 >       `<version>8.4-702.jdbc3</version>`
